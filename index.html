@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subhayu Sengupta | Backend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #020c10;
+      --bg2: #041820;
+      --cyan: #00e5ff;
+      --cyan-dim: #00b8cc;
+      --cyan-faint: rgba(0,229,255,0.07);
+      --cyan-border: rgba(0,229,255,0.2);
+      --white: #e0f7fa;
+      --gray: #4a7a85;
+      --font-mono: 'Share Tech Mono', monospace;
+      --font-display: 'VT323', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.08) 3px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 48px;
+      border-bottom: 1px solid var(--cyan-border);
+      background: rgba(2,12,16,0.92);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--cyan);
+      letter-spacing: 2px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* TOGGLE */
+    .mode-toggle {
+      background: none;
+      border: 1px solid var(--cyan-border);
+      color: var(--gray);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .mode-toggle:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .mode-toggle.active {
+      background: var(--cyan);
+      color: var(--bg);
+      border-color: var(--cyan);
+    }
+
+    /* GUI CONTENT */
+    #gui-content {}
+
+    /* SECTIONS */
+    section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 100px 32px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    .section-label::before {
+      content: '// ';
+      color: var(--cyan);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 80px;
+    }
+
+    .hero-prompt { font-size: 0.8rem; color: var(--gray); margin-bottom: 8px; }
+    .hero-prompt span { color: var(--cyan); }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      color: var(--cyan);
+      line-height: 1;
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+      text-shadow: 0 0 40px rgba(0,229,255,0.3);
+    }
+
+    .hero-title { font-size: 1rem; color: var(--white); margin-bottom: 32px; }
+
+    .hero-title .typed {
+      color: var(--cyan);
+      border-right: 2px solid var(--cyan);
+      animation: blink 0.8s step-end infinite;
+      padding-right: 3px;
+    }
+
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .hero-desc {
+      max-width: 520px;
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .hero-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--cyan); color: var(--bg); }
+
+    .btn-ghost { border-color: var(--gray); color: var(--gray); }
+    .btn-ghost:hover { background: var(--gray); color: var(--bg); }
+
+    /* ABOUT */
+    #about { border-top: 1px solid var(--cyan-border); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 32px;
+    }
+
+    .about-text { color: var(--gray); line-height: 1.9; font-size: 0.9rem; }
+    .about-text p + p { margin-top: 16px; }
+    .about-text strong { color: var(--white); }
+
+    .skill-group { margin-bottom: 24px; }
+    .skill-group-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 4px 12px; border: 1px solid var(--cyan-border); color: var(--cyan-dim); font-size: 0.78rem; background: var(--cyan-faint); }
+
+    /* SKILLS */
+    #skills { border-top: 1px solid var(--cyan-border); }
+
+    .skill-row { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: start; }
+    .skill-row-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); padding-top: 4px; }
+    .skill-bars { display: flex; flex-direction: column; gap: 14px; }
+    .skill-bar-item { display: flex; align-items: center; gap: 16px; }
+    .skill-name { font-size: 0.82rem; color: var(--white); min-width: 160px; }
+    .bar { flex: 1; height: 3px; background: var(--cyan-border); position: relative; }
+    .bar-fill { height: 100%; background: var(--cyan); box-shadow: 0 0 8px rgba(0,229,255,0.5); animation: grow 1.2s ease forwards; transform-origin: left; }
+    @keyframes grow { from { width: 0 !important; } }
+
+    /* PROJECTS */
+    #projects { border-top: 1px solid var(--cyan-border); }
+    .projects-grid { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+
+    .project-card {
+      border: 1px solid var(--cyan-border);
+      padding: 28px 32px;
+      background: var(--bg2);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .project-card:hover { border-color: var(--cyan); box-shadow: 0 0 24px rgba(0,229,255,0.08); }
+    .project-card::before {
+      content: attr(data-index);
+      position: absolute;
+      top: 28px; right: 32px;
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--cyan-border);
+      line-height: 1;
+    }
+    .project-name { font-family: var(--font-display); font-size: 1.8rem; color: var(--cyan); letter-spacing: 2px; margin-bottom: 8px; }
+    .project-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.8; margin-bottom: 20px; max-width: 560px; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .project-links { display: flex; gap: 12px; }
+    .project-links a { font-size: 0.8rem; color: var(--cyan); text-decoration: none; letter-spacing: 1px; border-bottom: 1px solid var(--cyan-border); padding-bottom: 2px; transition: border-color 0.2s; }
+    .project-links a:hover { border-color: var(--cyan); }
+
+    /* CONTACT */
+    #contact { border-top: 1px solid var(--cyan-border); }
+    .contact-line { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); color: var(--white); margin: 20px 0 8px; letter-spacing: 2px; }
+    .contact-sub { color: var(--gray); font-size: 0.88rem; margin-bottom: 36px; }
+    .contact-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    footer {
+      border-top: 1px solid var(--cyan-border);
+      text-align: center;
+      padding: 24px 32px;
+      color: var(--gray);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+    }
+    footer span { color: var(--cyan); }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.1em;
+      background: var(--cyan);
+      vertical-align: text-bottom;
+      animation: blink 0.8s step-end infinite;
+      margin-left: 4px;
+    }
+
+    /* ===================== TERMINAL MODE ===================== */
+    #terminal-mode {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 57px;
+      background: var(--bg);
+      z-index: 90;
+      flex-direction: column;
+      padding: 24px 48px 0;
+      overflow: hidden;
+    }
+
+    #terminal-mode.visible {
+      display: flex;
+    }
+
+    .term-header {
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .term-header span { color: var(--cyan); }
+
+    #term-output {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gray) transparent;
+    }
+
+    .term-line {
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .term-line.cmd { color: var(--white); }
+    .term-line.cmd::before { content: 'subhayu@portfolio:~$ '; color: var(--cyan); }
+    .term-line.out { color: var(--gray); }
+    .term-line.out-cyan { color: var(--cyan); }
+    .term-line.out-white { color: var(--white); }
+    .term-line.err { color: #ff5555; }
+    .term-line.blank { height: 10px; }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      border-top: 1px solid var(--cyan-border);
+      padding: 14px 0;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .term-prompt-label {
+      color: var(--cyan);
+      font-size: 0.88rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #term-input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      caret-color: var(--cyan);
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 16px; }
+      section { padding: 80px 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .project-card { padding: 20px; }
+      .project-card::before { display: none; }
+      #terminal-mode { padding: 16px 20px 0; }
+      .skill-row { grid-template-columns: 1fr; gap: 12px; }
+      .skill-name { min-width: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">SUBHAYU@DEV:~$</div>
+    <div class="nav-right">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+      <button class="mode-toggle" id="mode-toggle">[TTY] terminal</button>
+    </div>
+  </nav>
+
+  <!-- GUI -->
+  <div id="gui-content">
+
+    <section id="hero">
+      <div class="hero-prompt"><span>></span> whoami</div>
+      <h1 class="hero-name">SUBHAYU</h1>
+      <p class="hero-title"><span class="typed" id="typed-text"></span></p>
+      <p class="hero-desc">
+        Backend development student at VIT-AP, building AI-powered systems and backend infrastructure.
+        Currently working toward a software / backend developer role.
+      </p>
+      <div class="hero-links">
+        <a class="btn" href="#projects">> view projects</a>
+        <a class="btn btn-ghost" href="https://github.com/Rick7118" target="_blank">> github</a>
+        <a class="btn btn-ghost" href="./resume.pdf" target="_blank">> resume</a>
+        <a class="btn btn-ghost" href="#contact">> contact</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-label">about</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a backend development student at <strong>VIT-AP</strong>, focused on building systems that actually do something useful — not just tutorials and toy apps.</p>
+          <p>My work sits at the intersection of <strong>backend engineering</strong> and <strong>AI systems</strong> — building APIs, orchestrating agents, and solving the harder problems that come up when you try to make LLMs reliable.</p>
+          <p>Currently exploring ML/DL to go deeper than API wrappers and build models from the ground up.</p>
+        </div>
+        <div class="skills-block">
+          <div class="skill-group">
+            <div class="skill-group-label">// languages</div>
+            <div class="skill-tags">
+              <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">// backend</div>
+            <div class="skill-tags">
+              <span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">// ai / ml</div>
+            <div class="skill-tags">
+              <span class="tag">LLMs</span><span class="tag">Prompt Engineering</span><span class="tag">Groq</span><span class="tag">NVIDIA NIM</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">// tools</div>
+            <div class="skill-tags">
+              <span class="tag">Git</span><span class="tag">Railway</span><span class="tag">Vercel</span><span class="tag">React</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-label">skills</div>
+      <div style="margin-top:32px; display:flex; flex-direction:column; gap:32px;">
+        <div class="skill-row">
+          <div class="skill-row-label">Languages</div>
+          <div class="skill-bars">
+            <div class="skill-bar-item"><span class="skill-name">Python</span><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+            <div class="skill-bar-item"><span class="skill-name">JavaScript</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+            <div class="skill-bar-item"><span class="skill-name">SQL</span><div class="bar"><div class="bar-fill" style="width:65%"></div></div></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-label">Backend</div>
+          <div class="skill-bars">
+            <div class="skill-bar-item"><span class="skill-name">FastAPI</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+            <div class="skill-bar-item"><span class="skill-name">REST API Design</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+            <div class="skill-bar-item"><span class="skill-name">Pydantic</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-label">AI / ML</div>
+          <div class="skill-bars">
+            <div class="skill-bar-item"><span class="skill-name">LLM Integration</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+            <div class="skill-bar-item"><span class="skill-name">Prompt Engineering</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+            <div class="skill-bar-item"><span class="skill-name">Multi-Agent Systems</span><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-label">Frontend & Tools</div>
+          <div class="skill-bars">
+            <div class="skill-bar-item"><span class="skill-name">React</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+            <div class="skill-bar-item"><span class="skill-name">Git</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+            <div class="skill-bar-item"><span class="skill-name">Railway / Vercel</span><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-label">projects</div>
+      <div class="projects-grid">
+        <div class="project-card" data-index="01">
+          <div class="project-name">PIXELPARSE</div>
+          <p class="project-desc">Full-stack AI application that analyzes UI screenshots using a Vision-Language Model and outputs structured, Pydantic-validated JSON with UI components and bounding box coordinates. Solved structured generation, token optimization (80% reduction), and spatial hallucination via Chain-of-Thought prompting.</p>
+          <div class="project-stack">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Pydantic</span><span class="tag">Llama 3.2 90B Vision</span><span class="tag">NVIDIA NIM</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Rick7118/PixelParse" target="_blank">[ github ]</a>
+          </div>
+        </div>
+        <div class="project-card" data-index="02">
+          <div class="project-name">THE DEBATE ARENA</div>
+          <p class="project-desc">Multi-agent AI system where two LLM agents argue opposing sides of any topic, and a judge agent scores both on logic, clarity, and persuasiveness. All three agents run on the same model differentiated entirely through role-based system prompts — demonstrating how prompt engineering enables multi-agent behavior from a single model.</p>
+          <div class="project-stack">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Llama 3.3</span><span class="tag">Groq</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Rick7118/The-Debate-Arena" target="_blank">[ github ]</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-label">contact</div>
+      <div class="contact-line">Let's connect<span class="cursor"></span></div>
+      <p class="contact-sub">Open to internships, collabs, and interesting problems.</p>
+      <div class="contact-links">
+        <a class="btn" href="mailto:subhayusg.2004@gmail.com">> email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/subhayusg/" target="_blank">> linkedin</a>
+        <a class="btn btn-ghost" href="https://github.com/Rick7118" target="_blank">> github</a>
+        <a class="btn btn-ghost" href="./resume.pdf" target="_blank">> resume</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Subhayu Sengupta</span> &mdash; built with FastAPI taste and terminal aesthetics &mdash; 2026
+    </footer>
+
+  </div><!-- end gui-content -->
+
+  <!-- TERMINAL -->
+  <div id="terminal-mode">
+    <div class="term-header">
+      <span>subhayu@portfolio</span> — type <span>help</span> for available commands
+    </div>
+    <div id="term-output"></div>
+    <div class="term-input-row">
+      <span class="term-prompt-label">subhayu@portfolio:~$</span>
+      <input type="text" id="term-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="type a command..." />
+    </div>
+  </div>
+
+  <script>
+    /* ── TYPEWRITER ── */
+    const phrases = ['Backend Developer', 'AI Systems Builder', 'Python + FastAPI'];
+    let pi = 0, ci = 0, deleting = false;
+    const typedEl = document.getElementById('typed-text');
+    function type() {
+      const phrase = phrases[pi];
+      if (!deleting) {
+        typedEl.textContent = phrase.slice(0, ++ci);
+        if (ci === phrase.length) { deleting = true; setTimeout(type, 1600); return; }
+      } else {
+        typedEl.textContent = phrase.slice(0, --ci);
+        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+      }
+      setTimeout(type, deleting ? 40 : 80);
+    }
+    type();
+
+    /* ── NAV HIGHLIGHT ── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navLinks.forEach(a => { a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--cyan)' : ''; });
+    });
+
+    /* ── MODE TOGGLE ── */
+    const toggleBtn = document.getElementById('mode-toggle');
+    const guiContent = document.getElementById('gui-content');
+    const terminalMode = document.getElementById('terminal-mode');
+    const termInput = document.getElementById('term-input');
+    const termOutput = document.getElementById('term-output');
+    const navLinksEl = document.getElementById('nav-links');
+
+    let terminalOpen = true;
+
+    // default: terminal on, GUI hidden
+    guiContent.style.display = 'none';
+    terminalMode.classList.add('visible');
+    navLinksEl.style.display = 'none';
+    toggleBtn.textContent = '[GUI] back to site';
+    toggleBtn.classList.add('active');
+
+    toggleBtn.addEventListener('click', () => {
+      terminalOpen = !terminalOpen;
+      if (terminalOpen) {
+        guiContent.style.display = 'none';
+        terminalMode.classList.add('visible');
+        navLinksEl.style.display = 'none';
+        toggleBtn.textContent = '[GUI] back to site';
+        toggleBtn.classList.add('active');
+        termInput.focus();
+        if (termOutput.children.length === 0) {
+          printBoot();
+        }
+      } else {
+        guiContent.style.display = '';
+        terminalMode.classList.remove('visible');
+        navLinksEl.style.display = '';
+        toggleBtn.textContent = '[TTY] terminal';
+        toggleBtn.classList.remove('active');
+      }
+    });
+
+    /* ── TERMINAL ENGINE ── */
+    function printLine(text, cls = 'out') {
+      const div = document.createElement('div');
+      div.className = `term-line ${cls}`;
+      div.textContent = text;
+      termOutput.appendChild(div);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    function printBlank() {
+      const div = document.createElement('div');
+      div.className = 'term-line blank';
+      termOutput.appendChild(div);
+    }
+
+    function printBoot() {
+      const lines = [
+        { t: '╔══════════════════════════════════════════════════╗', c: 'out-cyan' },
+        { t: '║        SUBHAYU SENGUPTA — PORTFOLIO v1.0         ║', c: 'out-cyan' },
+        { t: '║        Backend Developer / AI Systems            ║', c: 'out-cyan' },
+        { t: '╚══════════════════════════════════════════════════╝', c: 'out-cyan' },
+        { t: '', c: 'blank' },
+        { t: 'System initialized. Type "help" for available commands.', c: 'out' },
+      ];
+      let i = 0;
+      function next() {
+        if (i >= lines.length) return;
+        const l = lines[i++];
+        if (l.c === 'blank') { printBlank(); } else { printLine(l.t, l.c); }
+        setTimeout(next, 60);
+      }
+      next();
+    }
+
+    const COMMANDS = {
+      help: () => {
+        printBlank();
+        printLine('Available commands:', 'out-white');
+        printBlank();
+        const cmds = [
+          ['whoami',          'who is this guy'],
+          ['ls',              'list all sections'],
+          ['cat about.txt',   'read the about section'],
+          ['cat skills.txt',  'list skills'],
+          ['cat projects.txt','view all projects'],
+          ['contact',         'get contact info'],
+          ['resume',          'open resume PDF'],
+          ['clear',           'clear terminal'],
+          ['exit',            'go back to GUI'],
+        ];
+        cmds.forEach(([cmd, desc]) => {
+          printLine(`  ${cmd.padEnd(22)} — ${desc}`, 'out');
+        });
+        printBlank();
+      },
+
+      whoami: () => {
+        printBlank();
+        printLine('Subhayu Sengupta', 'out-cyan');
+        printLine('Backend Developer / AI Systems Builder', 'out-white');
+        printLine('Student @ VIT-AP University', 'out');
+        printLine('Stack: Python, FastAPI, LLMs, React', 'out');
+        printBlank();
+      },
+
+      ls: () => {
+        printBlank();
+        printLine('drwxr-xr-x  about.txt', 'out');
+        printLine('drwxr-xr-x  skills.txt', 'out');
+        printLine('drwxr-xr-x  projects.txt', 'out');
+        printLine('drwxr-xr-x  contact.txt', 'out');
+        printLine('-rw-r--r--  resume.pdf', 'out');
+        printBlank();
+      },
+
+      'cat about.txt': () => {
+        printBlank();
+        printLine('── about.txt ─────────────────────────────────────', 'out-cyan');
+        printBlank();
+        printLine("I'm a backend development student at VIT-AP, focused on", 'out');
+        printLine('building systems that actually do something useful —', 'out');
+        printLine('not just tutorials and toy apps.', 'out');
+        printBlank();
+        printLine('My work sits at the intersection of backend engineering', 'out');
+        printLine('and AI systems — building APIs, orchestrating agents,', 'out');
+        printLine('and solving the harder problems that come up when you', 'out');
+        printLine('try to make LLMs reliable.', 'out');
+        printBlank();
+        printLine('Currently exploring ML/DL to go deeper than API wrappers', 'out');
+        printLine('and build models from the ground up.', 'out');
+        printBlank();
+      },
+
+      'cat skills.txt': () => {
+        printBlank();
+        printLine('── skills.txt ────────────────────────────────────', 'out-cyan');
+        printBlank();
+        printLine('LANGUAGES', 'out-white');
+        printLine('  Python ████████████████████░░  90%', 'out');
+        printLine('  JavaScript ████████████░░░░░░  60%', 'out');
+        printLine('  SQL ████████████░░░░░░░░░░░░░  65%', 'out');
+        printBlank();
+        printLine('BACKEND', 'out-white');
+        printLine('  FastAPI ██████████████████░░░  85%', 'out');
+        printLine('  REST API Design ████████████░  80%', 'out');
+        printLine('  Pydantic ████████████████░░░░  80%', 'out');
+        printBlank();
+        printLine('AI / ML', 'out-white');
+        printLine('  LLM Integration █████████████  85%', 'out');
+        printLine('  Prompt Engineering ███████████  80%', 'out');
+        printLine('  Multi-Agent Systems ██████████  70%', 'out');
+        printBlank();
+        printLine('TOOLS', 'out-white');
+        printLine('  Git, Railway, Vercel, React', 'out');
+        printBlank();
+      },
+
+      'cat projects.txt': () => {
+        printBlank();
+        printLine('── projects.txt ──────────────────────────────────', 'out-cyan');
+        printBlank();
+        printLine('[01] PIXELPARSE', 'out-white');
+        printLine('     Full-stack AI app that analyzes UI screenshots with a', 'out');
+        printLine('     Vision-Language Model and outputs structured JSON with', 'out');
+        printLine('     bounding box coordinates. 80% token reduction via smart', 'out');
+        printLine('     resizing. Spatial hallucination mitigated with CoT prompting.', 'out');
+        printLine('     Stack: Python, FastAPI, React, Pydantic, Llama 3.2 90B, NVIDIA NIM', 'out');
+        printLine('     → https://github.com/Rick7118/PixelParse', 'out-cyan');
+        printBlank();
+        printLine('[02] THE DEBATE ARENA', 'out-white');
+        printLine('     Multi-agent system where two LLM agents debate any topic', 'out');
+        printLine('     and a judge agent scores them on logic, clarity,', 'out');
+        printLine('     and persuasiveness. Single model, three roles via', 'out');
+        printLine('     role-based system prompts.', 'out');
+        printLine('     Stack: Python, FastAPI, React, Llama 3.3, Groq', 'out');
+        printLine('     → https://github.com/Rick7118/The-Debate-Arena', 'out-cyan');
+        printBlank();
+      },
+
+      contact: () => {
+        printBlank();
+        printLine('── contact ───────────────────────────────────────', 'out-cyan');
+        printBlank();
+        printLine('email      subhayusg.2004@gmail.com', 'out-white');
+        printLine('linkedin   linkedin.com/in/subhayusg', 'out-white');
+        printLine('github     github.com/Rick7118', 'out-white');
+        printBlank();
+        printLine('Open to internships, collabs, and interesting problems.', 'out');
+        printBlank();
+      },
+
+      resume: () => {
+        printBlank();
+        printLine('Opening resume.pdf...', 'out-cyan');
+        printBlank();
+        setTimeout(() => { window.open('./resume.pdf', '_blank'); }, 400);
+      },
+
+      clear: () => {
+        termOutput.innerHTML = '';
+      },
+
+      exit: () => {
+        printBlank();
+        printLine('Switching to GUI mode...', 'out-cyan');
+        setTimeout(() => { toggleBtn.click(); }, 600);
+      },
+    };
+
+    /* command history */
+    let history = [];
+    let histIdx = -1;
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') {
+        if (histIdx < history.length - 1) histIdx++;
+        termInput.value = history[histIdx] || '';
+        e.preventDefault();
+      } else if (e.key === 'ArrowDown') {
+        if (histIdx > 0) histIdx--;
+        else { histIdx = -1; termInput.value = ''; }
+        termInput.value = histIdx >= 0 ? history[histIdx] : '';
+        e.preventDefault();
+      } else if (e.key === 'Enter') {
+        const raw = termInput.value.trim();
+        if (!raw) return;
+        history.unshift(raw);
+        histIdx = -1;
+        printLine(raw, 'cmd');
+        termInput.value = '';
+        const cmd = raw.toLowerCase();
+        if (COMMANDS[cmd]) {
+          COMMANDS[cmd]();
+        } else {
+          printBlank();
+          printLine(`command not found: ${raw}. Type "help" for available commands.`, 'err');
+          printBlank();
+        }
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const partial = termInput.value.toLowerCase();
+        const match = Object.keys(COMMANDS).find(k => k.startsWith(partial));
+        if (match) termInput.value = match;
+      }
+    });
+
+    /* click terminal area to focus input */
+    terminalMode.addEventListener('click', () => termInput.focus());
+
+    // boot screen on page load (terminal is default)
+    printBoot();
+    termInput.focus();
+  </script>
+</body>
+</html>
