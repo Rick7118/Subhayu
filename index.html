@@ -3,30 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subhayu Sengupta | Backend Developer</title>
+  <title>Subhayu Sengupta | AI / ML Engineer</title>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #020c10;
-      --bg2: #041820;
-      --cyan: #00e5ff;
-      --cyan-dim: #00b8cc;
-      --cyan-faint: rgba(0,229,255,0.07);
-      --cyan-border: rgba(0,229,255,0.2);
-      --white: #e0f7fa;
-      --gray: #4a7a85;
+      --bg: #0a0a0b;
+      --bg-elevated: #101012;
+      --bg-soft: #151518;
+      --surface: #18181b;
+      --text: #f4f1ea;
+      --text-soft: #b7b3ad;
+      --muted: #77736e;
+      --line: rgba(244,241,234,.12);
+      --line-strong: rgba(244,241,234,.22);
+      --accent: #a78bfa;
+      --accent-soft: rgba(167,139,250,.10);
+      --accent-strong: #c4b5fd;
+      --success: #86efac;
+      --danger: #fca5a5;
       --font-mono: 'Share Tech Mono', monospace;
       --font-display: 'VT323', monospace;
+      --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
-      color: var(--white);
-      font-family: var(--font-mono);
+      color: var(--text);
+      font-family: var(--font-sans);
       font-size: 15px;
       line-height: 1.7;
       overflow-x: hidden;
@@ -36,18 +43,18 @@
       content: '';
       position: fixed;
       inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 3px,
-        rgba(0,0,0,0.08) 3px,
-        rgba(0,0,0,0.08) 4px
-      );
       pointer-events: none;
       z-index: 9999;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
 
-    /* NAV */
+    ::selection { background: var(--accent); color: #0a0a0b; }
+
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -55,231 +62,436 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 48px;
-      border-bottom: 1px solid var(--cyan-border);
-      background: rgba(2,12,16,0.92);
-      backdrop-filter: blur(6px);
+      padding: 16px 5vw;
+      border-bottom: 1px solid var(--line);
+      background: rgba(10,10,11,.78);
+      backdrop-filter: blur(18px);
     }
 
     .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      color: var(--cyan);
-      letter-spacing: 2px;
+      font-family: var(--font-mono);
+      font-size: .85rem;
+      color: var(--text);
+      letter-spacing: 1px;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-right { display: flex; align-items: center; gap: 28px; }
 
     .nav-links {
       display: flex;
-      gap: 32px;
+      gap: 26px;
       list-style: none;
     }
 
     .nav-links a {
-      color: var(--gray);
+      color: var(--muted);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: .75rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      transition: color 0.2s;
+      transition: color .2s;
     }
 
-    .nav-links a:hover { color: var(--cyan); }
+    .nav-links a:hover { color: var(--text); }
 
-    /* TOGGLE */
     .mode-toggle {
-      background: none;
-      border: 1px solid var(--cyan-border);
-      color: var(--gray);
+      background: var(--accent-soft);
+      border: 1px solid var(--line-strong);
+      color: var(--accent-strong);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 1px;
-      padding: 5px 12px;
+      font-size: .72rem;
+      letter-spacing: .8px;
+      padding: 7px 11px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all .2s;
       white-space: nowrap;
     }
-    .mode-toggle:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-    .mode-toggle.active {
-      background: var(--cyan);
-      color: var(--bg);
-      border-color: var(--cyan);
+
+    .mode-toggle:hover, .mode-toggle.active {
+      border-color: var(--accent);
+      background: rgba(167,139,250,.16);
+      color: var(--text);
     }
 
-    /* GUI CONTENT */
-    #gui-content {}
-
-    /* SECTIONS */
     section {
-      max-width: 860px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 100px 32px;
+      padding: 120px 5vw;
     }
 
     .section-label {
-      font-size: 0.75rem;
-      letter-spacing: 3px;
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: var(--gray);
-      margin-bottom: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
     }
 
     .section-label::before {
-      content: '// ';
-      color: var(--cyan);
+      content: '0';
+      color: var(--accent);
+      margin-right: 7px;
     }
 
-    /* HERO */
     #hero {
+      max-width: 1320px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding-top: 80px;
+      padding-top: 150px;
+      position: relative;
     }
 
-    .hero-prompt { font-size: 0.8rem; color: var(--gray); margin-bottom: 8px; }
-    .hero-prompt span { color: var(--cyan); }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 14px rgba(134,239,172,.45);
+    }
 
     .hero-name {
       font-family: var(--font-display);
-      font-size: clamp(3.5rem, 10vw, 7rem);
-      color: var(--cyan);
-      line-height: 1;
-      letter-spacing: 4px;
-      margin-bottom: 16px;
-      text-shadow: 0 0 40px rgba(0,229,255,0.3);
+      font-size: clamp(5rem, 13vw, 10rem);
+      color: var(--text);
+      line-height: .78;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+      max-width: 1000px;
     }
 
-    .hero-title { font-size: 1rem; color: var(--white); margin-bottom: 32px; }
+    .hero-name em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero-title {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-soft);
+      margin-bottom: 28px;
+    }
 
     .hero-title .typed {
-      color: var(--cyan);
-      border-right: 2px solid var(--cyan);
-      animation: blink 0.8s step-end infinite;
-      padding-right: 3px;
+      color: var(--accent-strong);
+      border-right: 2px solid var(--accent);
+      animation: blink .8s step-end infinite;
+      padding-right: 4px;
     }
 
     @keyframes blink { 50% { border-color: transparent; } }
 
     .hero-desc {
-      max-width: 520px;
-      color: var(--gray);
-      font-size: 0.9rem;
-      line-height: 1.8;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.9;
       margin-bottom: 40px;
     }
 
-    .hero-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-desc strong { color: var(--text-soft); font-weight: 500; }
+
+    .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .btn {
-      display: inline-block;
-      padding: 10px 24px;
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      background: transparent;
       text-decoration: none;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      letter-spacing: 1px;
-      transition: background 0.2s, color 0.2s;
+      font-size: .76rem;
+      letter-spacing: .7px;
+      transition: all .2s ease;
     }
-    .btn:hover { background: var(--cyan); color: var(--bg); }
 
-    .btn-ghost { border-color: var(--gray); color: var(--gray); }
-    .btn-ghost:hover { background: var(--gray); color: var(--bg); }
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      transform: translateY(-2px);
+    }
 
-    /* ABOUT */
-    #about { border-top: 1px solid var(--cyan-border); }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .hero-index {
+      position: absolute;
+      right: 5vw;
+      bottom: 70px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      writing-mode: vertical-rl;
+      letter-spacing: 2px;
+    }
+
+    #about, #skills, #projects, #contact {
+      border-top: 1px solid var(--line);
+    }
 
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      margin-top: 32px;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 80px;
+      margin-top: 36px;
     }
 
-    .about-text { color: var(--gray); line-height: 1.9; font-size: 0.9rem; }
-    .about-text p + p { margin-top: 16px; }
-    .about-text strong { color: var(--white); }
+    .about-text {
+      color: var(--text-soft);
+      line-height: 1.95;
+      font-size: 1rem;
+      max-width: 670px;
+    }
 
-    .skill-group { margin-bottom: 24px; }
-    .skill-group-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+    .about-text p + p { margin-top: 20px; }
+    .about-text strong { color: var(--text); font-weight: 500; }
+
+    .about-aside {
+      border-left: 1px solid var(--line);
+      padding-left: 28px;
+      align-self: start;
+    }
+
+    .aside-label {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .aside-item {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      margin-bottom: 8px;
+    }
+
+    .aside-item span { color: var(--text-soft); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 36px;
+    }
+
+    .skill-group {
+      background: var(--bg);
+      padding: 28px;
+      min-height: 170px;
+    }
+
+    .skill-group-label {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
     .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { padding: 4px 12px; border: 1px solid var(--cyan-border); color: var(--cyan-dim); font-size: 0.78rem; background: var(--cyan-faint); }
 
-    /* SKILLS */
-    #skills { border-top: 1px solid var(--cyan-border); }
+    .tag {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      background: var(--bg-elevated);
+      transition: border-color .2s, color .2s;
+    }
 
-    .skill-row { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: start; }
-    .skill-row-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); padding-top: 4px; }
-    .skill-bars { display: flex; flex-direction: column; gap: 14px; }
-    .skill-bar-item { display: flex; align-items: center; gap: 16px; }
-    .skill-name { font-size: 0.82rem; color: var(--white); min-width: 160px; }
-    .bar { flex: 1; height: 3px; background: var(--cyan-border); position: relative; }
-    .bar-fill { height: 100%; background: var(--cyan); box-shadow: 0 0 8px rgba(0,229,255,0.5); animation: grow 1.2s ease forwards; transform-origin: left; }
-    @keyframes grow { from { width: 0 !important; } }
+    .tag:hover { border-color: var(--line-strong); color: var(--text); }
 
-    /* PROJECTS */
-    #projects { border-top: 1px solid var(--cyan-border); }
-    .projects-grid { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 36px;
+    }
 
     .project-card {
-      border: 1px solid var(--cyan-border);
-      padding: 28px 32px;
-      background: var(--bg2);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border: 1px solid var(--line);
+      padding: 34px;
+      background: linear-gradient(135deg, var(--bg-elevated), rgba(16,16,18,.55));
       position: relative;
+      overflow: hidden;
+      transition: border-color .25s, transform .25s, background .25s;
     }
-    .project-card:hover { border-color: var(--cyan); box-shadow: 0 0 24px rgba(0,229,255,0.08); }
-    .project-card::before {
-      content: attr(data-index);
+
+    .project-card::after {
+      content: '';
       position: absolute;
-      top: 28px; right: 32px;
-      font-family: var(--font-display);
-      font-size: 2.5rem;
-      color: var(--cyan-border);
-      line-height: 1;
+      width: 220px;
+      height: 220px;
+      right: -100px;
+      top: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(167,139,250,.12), transparent 68%);
+      pointer-events: none;
     }
-    .project-name { font-family: var(--font-display); font-size: 1.8rem; color: var(--cyan); letter-spacing: 2px; margin-bottom: 8px; }
-    .project-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.8; margin-bottom: 20px; max-width: 560px; }
-    .project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .project-links { display: flex; gap: 12px; }
-    .project-links a { font-size: 0.8rem; color: var(--cyan); text-decoration: none; letter-spacing: 1px; border-bottom: 1px solid var(--cyan-border); padding-bottom: 2px; transition: border-color 0.2s; }
-    .project-links a:hover { border-color: var(--cyan); }
 
-    /* CONTACT */
-    #contact { border-top: 1px solid var(--cyan-border); }
-    .contact-line { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); color: var(--white); margin: 20px 0 8px; letter-spacing: 2px; }
-    .contact-sub { color: var(--gray); font-size: 0.88rem; margin-bottom: 36px; }
-    .contact-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .project-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-3px);
+      background: var(--surface);
+    }
 
-    footer {
-      border-top: 1px solid var(--cyan-border);
-      text-align: center;
-      padding: 24px 32px;
-      color: var(--gray);
-      font-size: 0.78rem;
+    .project-card.featured { padding: 42px; }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .project-index {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: 2px;
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--text);
+      letter-spacing: 1px;
+      line-height: 1;
+      margin-top: 6px;
+    }
+
+    .project-kicker {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .project-number {
+      font-family: var(--font-display);
+      color: rgba(244,241,234,.08);
+      font-size: 5rem;
+      line-height: .8;
+      user-select: none;
+    }
+
+    .project-desc {
+      color: var(--text-soft);
+      font-size: .9rem;
+      line-height: 1.85;
+      margin: 22px 0;
+      max-width: 780px;
+    }
+
+    .project-pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0;
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      color: var(--muted);
+    }
+
+    .pipeline-step {
+      border: 1px solid var(--line);
+      padding: 7px 9px;
+      color: var(--text-soft);
+      background: var(--bg);
+    }
+
+    .pipeline-arrow { color: var(--accent); }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+
+    .project-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .project-links a {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--accent-strong);
+      text-decoration: none;
+      letter-spacing: .7px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3px;
+      transition: border-color .2s;
+    }
+
+    .project-links a:hover { border-color: var(--accent); }
+
+    .contact-line {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      color: var(--text);
+      line-height: .9;
+      margin: 24px 0 18px;
       letter-spacing: 1px;
     }
-    footer span { color: var(--cyan); }
 
-    .cursor {
-      display: inline-block;
-      width: 10px;
-      height: 1.1em;
-      background: var(--cyan);
-      vertical-align: text-bottom;
-      animation: blink 0.8s step-end infinite;
-      margin-left: 4px;
+    .contact-line span { color: var(--accent); }
+
+    .contact-sub {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 32px;
     }
+
+    .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 28px 5vw;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      letter-spacing: 1px;
+    }
+
+    footer span { color: var(--accent-strong); }
 
     /* ===================== TERMINAL MODE ===================== */
     #terminal-mode {
@@ -290,59 +502,60 @@
       background: var(--bg);
       z-index: 90;
       flex-direction: column;
-      padding: 24px 48px 0;
+      padding: 28px 5vw 0;
       overflow: hidden;
     }
 
-    #terminal-mode.visible {
-      display: flex;
-    }
+    #terminal-mode.visible { display: flex; }
 
     .term-header {
-      font-size: 0.75rem;
-      color: var(--gray);
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--muted);
       margin-bottom: 20px;
       letter-spacing: 1px;
     }
 
-    .term-header span { color: var(--cyan); }
+    .term-header span { color: var(--accent); }
 
     #term-output {
       flex: 1;
       overflow-y: auto;
       padding-bottom: 16px;
       scrollbar-width: thin;
-      scrollbar-color: var(--gray) transparent;
+      scrollbar-color: var(--muted) transparent;
     }
 
     .term-line {
       margin-bottom: 4px;
-      font-size: 0.88rem;
-      line-height: 1.6;
+      font-family: var(--font-mono);
+      font-size: .82rem;
+      line-height: 1.65;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .term-line.cmd { color: var(--white); }
-    .term-line.cmd::before { content: 'subhayu@portfolio:~$ '; color: var(--cyan); }
-    .term-line.out { color: var(--gray); }
-    .term-line.out-cyan { color: var(--cyan); }
-    .term-line.out-white { color: var(--white); }
-    .term-line.err { color: #ff5555; }
+    .term-line.cmd { color: var(--text); }
+    .term-line.cmd::before { content: 'subhayu@portfolio:~$ '; color: var(--accent); }
+    .term-line.out { color: var(--muted); }
+    .term-line.out-cyan { color: var(--accent-strong); }
+    .term-line.out-white { color: var(--text); }
+    .term-line.err { color: var(--danger); }
     .term-line.blank { height: 10px; }
 
     .term-input-row {
       display: flex;
       align-items: center;
-      border-top: 1px solid var(--cyan-border);
+      border-top: 1px solid var(--line);
       padding: 14px 0;
       gap: 8px;
       flex-shrink: 0;
     }
 
     .term-prompt-label {
-      color: var(--cyan);
-      font-size: 0.88rem;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: .82rem;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -352,24 +565,30 @@
       background: none;
       border: none;
       outline: none;
-      color: var(--white);
+      color: var(--text);
       font-family: var(--font-mono);
-      font-size: 0.88rem;
-      caret-color: var(--cyan);
+      font-size: .82rem;
+      caret-color: var(--accent);
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 760px) {
       nav { padding: 14px 20px; }
-      .nav-links { gap: 16px; }
-      section { padding: 80px 20px; }
-      .about-grid { grid-template-columns: 1fr; gap: 32px; }
-      .project-card { padding: 20px; }
-      .project-card::before { display: none; }
-      #terminal-mode { padding: 16px 20px 0; }
-      .skill-row { grid-template-columns: 1fr; gap: 12px; }
-      .skill-name { min-width: 120px; }
+      .nav-links { display: none; }
+      .nav-right { gap: 0; }
+      section { padding: 90px 20px; }
+      #hero { padding-top: 130px; }
+      .hero-name { font-size: clamp(4.2rem, 20vw, 7rem); }
+      .hero-index { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-aside { border-left: none; border-top: 1px solid var(--line); padding: 24px 0 0; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .project-card, .project-card.featured { padding: 26px 20px; }
+      .project-number { display: none; }
+      .project-top { margin-bottom: 8px; }
+      #terminal-mode { padding: 20px 20px 0; }
     }
   </style>
+
 </head>
 <body>
 
@@ -390,136 +609,221 @@
   <div id="gui-content">
 
     <section id="hero">
-      <div class="hero-prompt"><span>></span> whoami</div>
-      <h1 class="hero-name">SUBHAYU</h1>
-      <p class="hero-title"><span class="typed" id="typed-text"></span></p>
+      <div class="hero-meta"><span class="status-dot"></span> AVAILABLE FOR AI / ML INTERNSHIPS</div>
+      <h1 class="hero-name">SUBHAYU<em>.</em></h1>
+      <p class="hero-title">I build <span class="typed" id="typed-text"></span></p>
       <p class="hero-desc">
-        Backend development student at VIT-AP, building AI-powered systems and backend infrastructure.
-        Currently working toward a software / backend developer role.
+        Computer Science & Business Systems student at <strong>VIT-AP</strong>, building
+        machine learning models, AI systems, and production-oriented backends.
+        I like taking ideas from <strong>data or models</strong> all the way to something people can actually use.
       </p>
       <div class="hero-links">
-        <a class="btn" href="#projects">> view projects</a>
-        <a class="btn btn-ghost" href="https://github.com/Rick7118" target="_blank">> github</a>
-        <a class="btn btn-ghost" href="./resume.pdf" target="_blank">> resume</a>
-        <a class="btn btn-ghost" href="#contact">> contact</a>
+        <a class="btn btn-primary" href="#projects">→ selected work</a>
+        <a class="btn" href="https://github.com/Rick7118" target="_blank">github ↗</a>
+        <a class="btn" href="./resume.pdf" target="_blank">resume ↗</a>
+        <a class="btn" href="#contact">contact</a>
       </div>
+      <div class="hero-index">AI / ML · BACKEND · 2026</div>
     </section>
 
     <section id="about">
       <div class="section-label">about</div>
       <div class="about-grid">
         <div class="about-text">
-          <p>I'm a backend development student at <strong>VIT-AP</strong>, focused on building systems that actually do something useful — not just tutorials and toy apps.</p>
-          <p>My work sits at the intersection of <strong>backend engineering</strong> and <strong>AI systems</strong> — building APIs, orchestrating agents, and solving the harder problems that come up when you try to make LLMs reliable.</p>
-          <p>Currently exploring ML/DL to go deeper than API wrappers and build models from the ground up.</p>
+          <p>
+            I'm a CSBS student at <strong>VIT-AP</strong> focused on building intelligent
+            software rather than collecting frameworks.
+          </p>
+          <p>
+            My work spans <strong>machine learning, LLM/VLM systems, and backend engineering</strong>:
+            from training models on real-world data to designing APIs around AI systems and
+            figuring out how to make those systems reliable.
+          </p>
+          <p>
+            Right now I'm going deeper into <strong>ML and deep learning</strong> while continuing
+            to build the backend skills needed to turn models into usable products.
+          </p>
         </div>
-        <div class="skills-block">
-          <div class="skill-group">
-            <div class="skill-group-label">// languages</div>
-            <div class="skill-tags">
-              <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-label">// backend</div>
-            <div class="skill-tags">
-              <span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">REST APIs</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-label">// ai / ml</div>
-            <div class="skill-tags">
-              <span class="tag">LLMs</span><span class="tag">Prompt Engineering</span><span class="tag">Groq</span><span class="tag">NVIDIA NIM</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-label">// tools</div>
-            <div class="skill-tags">
-              <span class="tag">Git</span><span class="tag">Railway</span><span class="tag">Vercel</span><span class="tag">React</span>
-            </div>
-          </div>
+
+        <div class="about-aside">
+          <div class="aside-label">// current focus</div>
+          <div class="aside-item">01 <span>Machine Learning / Deep Learning</span></div>
+          <div class="aside-item">02 <span>AI & LLM Systems</span></div>
+          <div class="aside-item">03 <span>Python Backend Engineering</span></div>
+          <div class="aside-item">04 <span>Production-minded Projects</span></div>
         </div>
       </div>
     </section>
 
     <section id="skills">
-      <div class="section-label">skills</div>
-      <div style="margin-top:32px; display:flex; flex-direction:column; gap:32px;">
-        <div class="skill-row">
-          <div class="skill-row-label">Languages</div>
-          <div class="skill-bars">
-            <div class="skill-bar-item"><span class="skill-name">Python</span><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
-            <div class="skill-bar-item"><span class="skill-name">JavaScript</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
-            <div class="skill-bar-item"><span class="skill-name">SQL</span><div class="bar"><div class="bar-fill" style="width:65%"></div></div></div>
+      <div class="section-label">stack</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-label">// machine learning</div>
+          <div class="skill-tags">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Deep Learning</span>
+            <span class="tag">Data Analysis</span>
           </div>
         </div>
-        <div class="skill-row">
-          <div class="skill-row-label">Backend</div>
-          <div class="skill-bars">
-            <div class="skill-bar-item"><span class="skill-name">FastAPI</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
-            <div class="skill-bar-item"><span class="skill-name">REST API Design</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
-            <div class="skill-bar-item"><span class="skill-name">Pydantic</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">// ai systems</div>
+          <div class="skill-tags">
+            <span class="tag">LLM Systems</span>
+            <span class="tag">Multimodal AI</span>
+            <span class="tag">AI Agents</span>
           </div>
         </div>
-        <div class="skill-row">
-          <div class="skill-row-label">AI / ML</div>
-          <div class="skill-bars">
-            <div class="skill-bar-item"><span class="skill-name">LLM Integration</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
-            <div class="skill-bar-item"><span class="skill-name">Prompt Engineering</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
-            <div class="skill-bar-item"><span class="skill-name">Multi-Agent Systems</span><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">// backend engineering</div>
+          <div class="skill-tags">
+            <span class="tag">Python Backend</span>
+            <span class="tag">API Development</span>
+            <span class="tag">Databases</span>
           </div>
         </div>
-        <div class="skill-row">
-          <div class="skill-row-label">Frontend & Tools</div>
-          <div class="skill-bars">
-            <div class="skill-bar-item"><span class="skill-name">React</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
-            <div class="skill-bar-item"><span class="skill-name">Git</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
-            <div class="skill-bar-item"><span class="skill-name">Railway / Vercel</span><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">// development</div>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Git</span>
           </div>
         </div>
       </div>
     </section>
 
     <section id="projects">
-      <div class="section-label">projects</div>
+      <div class="section-label">selected work</div>
+
       <div class="projects-grid">
-        <div class="project-card" data-index="01">
-          <div class="project-name">PIXELPARSE</div>
-          <p class="project-desc">Full-stack AI application that analyzes UI screenshots using a Vision-Language Model and outputs structured, Pydantic-validated JSON with UI components and bounding box coordinates. Solved structured generation, token optimization (80% reduction), and spatial hallucination via Chain-of-Thought prompting.</p>
-          <div class="project-stack">
-            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Pydantic</span><span class="tag">Llama 3.2 90B Vision</span><span class="tag">NVIDIA NIM</span>
+
+        <div class="project-card featured" data-index="01">
+          <div class="project-top">
+            <div>
+              <div class="project-index">01 / MACHINE LEARNING</div>
+              <div class="project-name">F1-ML</div>
+              <div class="project-kicker">Formula 1 telemetry → machine learning</div>
+            </div>
+            <div class="project-number">01</div>
           </div>
+
+          <p class="project-desc">
+            An end-to-end ML project using real Formula 1 data to investigate what influences
+            lap performance. The project combines telemetry, tyre and sector data with feature
+            engineering, statistical analysis, and an XGBoost regression model to predict lap time
+            and interpret the factors driving performance.
+          </p>
+
+          <div class="project-pipeline">
+            <span class="pipeline-step">FastF1 data</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">feature engineering</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">XGBoost</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">prediction</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">analysis</span>
+          </div>
+
+          <div class="project-stack">
+            <span class="tag">Python</span><span class="tag">FastF1</span>
+            <span class="tag">pandas</span><span class="tag">scikit-learn</span>
+            <span class="tag">XGBoost</span><span class="tag">Data Visualization</span>
+          </div>
+
           <div class="project-links">
-            <a href="https://github.com/Rick7118/PixelParse" target="_blank">[ github ]</a>
+            <a href="https://formula1-ml.vercel.app/" target="_blank">[ live project ↗ ]</a>
+            <a href="https://github.com/Rick7118/Formula1-ml" target="_blank">[ github ↗ ]</a>
           </div>
         </div>
+
         <div class="project-card" data-index="02">
-          <div class="project-name">THE DEBATE ARENA</div>
-          <p class="project-desc">Multi-agent AI system where two LLM agents argue opposing sides of any topic, and a judge agent scores both on logic, clarity, and persuasiveness. All three agents run on the same model differentiated entirely through role-based system prompts — demonstrating how prompt engineering enables multi-agent behavior from a single model.</p>
-          <div class="project-stack">
-            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Llama 3.3</span><span class="tag">Groq</span>
+          <div class="project-top">
+            <div>
+              <div class="project-index">02 / MULTIMODAL AI</div>
+              <div class="project-name">PIXELPARSE</div>
+              <div class="project-kicker">Screenshots → structured UI intelligence</div>
+            </div>
+            <div class="project-number">02</div>
           </div>
+
+          <p class="project-desc">
+            Full-stack AI application that analyzes UI screenshots with a Vision-Language Model
+            and produces structured, Pydantic-validated JSON containing UI components and bounding
+            box coordinates. The system tackles structured generation, token efficiency, and
+            spatial hallucination.
+          </p>
+
+          <div class="project-pipeline">
+            <span class="pipeline-step">screenshot</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">VLM</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">structured JSON</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">validation</span>
+          </div>
+
+          <div class="project-stack">
+            <span class="tag">Python</span><span class="tag">FastAPI</span>
+            <span class="tag">React</span><span class="tag">Pydantic</span>
+            <span class="tag">NVIDIA NIM</span><span class="tag">Llama 3.2 Vision</span>
+          </div>
+
           <div class="project-links">
-            <a href="https://github.com/Rick7118/The-Debate-Arena" target="_blank">[ github ]</a>
+            <a href="https://github.com/Rick7118/PixelParse" target="_blank">[ github ↗ ]</a>
           </div>
         </div>
+
+        <div class="project-card" data-index="03">
+          <div class="project-top">
+            <div>
+              <div class="project-index">03 / LLM SYSTEMS</div>
+              <div class="project-name">THE DEBATE ARENA</div>
+              <div class="project-kicker">One model · multiple roles · evaluated debate</div>
+            </div>
+            <div class="project-number">03</div>
+          </div>
+
+          <p class="project-desc">
+            A multi-agent AI system where two LLM agents argue opposing sides of a topic and a
+            judge agent evaluates the debate on logic, clarity, and persuasiveness. The agents use
+            the same underlying model but behave differently through role-specific system prompts.
+          </p>
+
+          <div class="project-pipeline">
+            <span class="pipeline-step">topic</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">debater A / B</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">judge</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">score</span>
+          </div>
+
+          <div class="project-stack">
+            <span class="tag">Python</span><span class="tag">FastAPI</span>
+            <span class="tag">React</span><span class="tag">Llama 3.3</span><span class="tag">Groq</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://github.com/Rick7118/The-Debate-Arena" target="_blank">[ github ↗ ]</a>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <section id="contact">
       <div class="section-label">contact</div>
-      <div class="contact-line">Let's connect<span class="cursor"></span></div>
-      <p class="contact-sub">Open to internships, collabs, and interesting problems.</p>
+      <div class="contact-line">Let's build something<span>.</span></div>
+      <p class="contact-sub">Open to AI / ML internships, backend opportunities, collaborations, and interesting problems.</p>
       <div class="contact-links">
-        <a class="btn" href="mailto:subhayusg.2004@gmail.com">> email me</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/subhayusg/" target="_blank">> linkedin</a>
-        <a class="btn btn-ghost" href="https://github.com/Rick7118" target="_blank">> github</a>
-        <a class="btn btn-ghost" href="./resume.pdf" target="_blank">> resume</a>
+        <a class="btn btn-primary" href="mailto:subhayusg.2004@gmail.com">→ email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/subhayusg/" target="_blank">linkedin ↗</a>
+        <a class="btn" href="https://github.com/Rick7118" target="_blank">github ↗</a>
+        <a class="btn" href="./resume.pdf" target="_blank">resume ↗</a>
       </div>
     </section>
 
     <footer>
-      <span>Subhayu Sengupta</span> &mdash; built with FastAPI taste and terminal aesthetics &mdash; 2026
+      <span>Subhayu Sengupta</span> — AI / ML · Backend — 2026
     </footer>
 
   </div><!-- end gui-content -->
@@ -538,7 +842,7 @@
 
   <script>
     /* ── TYPEWRITER ── */
-    const phrases = ['Backend Developer', 'AI Systems Builder', 'Python + FastAPI'];
+    const phrases = ['Machine Learning Systems', 'AI Systems', 'Python Backends'];
     let pi = 0, ci = 0, deleting = false;
     const typedEl = document.getElementById('typed-text');
     function type() {
@@ -620,7 +924,7 @@
       const lines = [
         { t: '╔══════════════════════════════════════════════════╗', c: 'out-cyan' },
         { t: '║        SUBHAYU SENGUPTA — PORTFOLIO v1.0         ║', c: 'out-cyan' },
-        { t: '║        Backend Developer / AI Systems            ║', c: 'out-cyan' },
+        { t: '║        AI / ML ENGINEER — BACKEND BUILDER        ║', c: 'out-cyan' },
         { t: '╚══════════════════════════════════════════════════╝', c: 'out-cyan' },
         { t: '', c: 'blank' },
         { t: 'System initialized. Type "help" for available commands.', c: 'out' },
@@ -660,9 +964,9 @@
       whoami: () => {
         printBlank();
         printLine('Subhayu Sengupta', 'out-cyan');
-        printLine('Backend Developer / AI Systems Builder', 'out-white');
+        printLine('AI / ML Engineer / Backend Builder', 'out-white');
         printLine('Student @ VIT-AP University', 'out');
-        printLine('Stack: Python, FastAPI, LLMs, React', 'out');
+        printLine('Focus: ML/DL, AI systems, Python backend', 'out');
         printBlank();
       },
 
@@ -680,17 +984,16 @@
         printBlank();
         printLine('── about.txt ─────────────────────────────────────', 'out-cyan');
         printBlank();
-        printLine("I'm a backend development student at VIT-AP, focused on", 'out');
-        printLine('building systems that actually do something useful —', 'out');
-        printLine('not just tutorials and toy apps.', 'out');
+        printLine("I'm a CSBS student at VIT-AP focused on", 'out');
+        printLine('machine learning, AI systems, and backend engineering.', 'out');
         printBlank();
-        printLine('My work sits at the intersection of backend engineering', 'out');
-        printLine('and AI systems — building APIs, orchestrating agents,', 'out');
-        printLine('and solving the harder problems that come up when you', 'out');
-        printLine('try to make LLMs reliable.', 'out');
+        printLine('My work sits at the intersection of ML, AI systems,', 'out');
+        printLine('multimodal models, LLMs, and Python backends.', 'out');
+        printLine('I like taking models and ideas all the way to usable', 'out');
+        printLine('software and learning how to make them reliable.', 'out');
         printBlank();
-        printLine('Currently exploring ML/DL to go deeper than API wrappers', 'out');
-        printLine('and build models from the ground up.', 'out');
+        printLine('Currently going deeper into ML/DL and model building.', 'out');
+        printLine('Building projects that prove the ideas, not just the APIs.', 'out');
         printBlank();
       },
 
@@ -698,23 +1001,17 @@
         printBlank();
         printLine('── skills.txt ────────────────────────────────────', 'out-cyan');
         printBlank();
-        printLine('LANGUAGES', 'out-white');
-        printLine('  Python ████████████████████░░  90%', 'out');
-        printLine('  JavaScript ████████████░░░░░░  60%', 'out');
-        printLine('  SQL ████████████░░░░░░░░░░░░░  65%', 'out');
+        printLine('MACHINE LEARNING', 'out-white');
+        printLine('  Machine Learning, Deep Learning, Data Analysis', 'out');
         printBlank();
-        printLine('BACKEND', 'out-white');
-        printLine('  FastAPI ██████████████████░░░  85%', 'out');
-        printLine('  REST API Design ████████████░  80%', 'out');
-        printLine('  Pydantic ████████████████░░░░  80%', 'out');
+        printLine('AI SYSTEMS', 'out-white');
+        printLine('  LLM Systems, Multimodal AI, AI Agents', 'out');
         printBlank();
-        printLine('AI / ML', 'out-white');
-        printLine('  LLM Integration █████████████  85%', 'out');
-        printLine('  Prompt Engineering ███████████  80%', 'out');
-        printLine('  Multi-Agent Systems ██████████  70%', 'out');
+        printLine('BACKEND ENGINEERING', 'out-white');
+        printLine('  Python Backend, API Development, Databases', 'out');
         printBlank();
-        printLine('TOOLS', 'out-white');
-        printLine('  Git, Railway, Vercel, React', 'out');
+        printLine('DEVELOPMENT', 'out-white');
+        printLine('  Python, JavaScript, SQL, Git', 'out');
         printBlank();
       },
 
@@ -722,20 +1019,21 @@
         printBlank();
         printLine('── projects.txt ──────────────────────────────────', 'out-cyan');
         printBlank();
-        printLine('[01] PIXELPARSE', 'out-white');
-        printLine('     Full-stack AI app that analyzes UI screenshots with a', 'out');
-        printLine('     Vision-Language Model and outputs structured JSON with', 'out');
-        printLine('     bounding box coordinates. 80% token reduction via smart', 'out');
-        printLine('     resizing. Spatial hallucination mitigated with CoT prompting.', 'out');
-        printLine('     Stack: Python, FastAPI, React, Pydantic, Llama 3.2 90B, NVIDIA NIM', 'out');
+        printLine('[01] F1-ML', 'out-white');
+        printLine('     End-to-end ML project using Formula 1 telemetry, tyre,', 'out');
+        printLine('     and sector data with feature engineering and XGBoost', 'out');
+        printLine('     regression to study and predict lap performance.', 'out');
+        printLine('     → https://formula1-ml.vercel.app/', 'out-cyan');
+        printLine('     → https://github.com/Rick7118/Formula1-ml', 'out-cyan');
+        printBlank();
+        printLine('[02] PIXELPARSE', 'out-white');
+        printLine('     Vision-Language Model system that turns UI screenshots', 'out');
+        printLine('     into structured, validated component and bounding-box data.', 'out');
         printLine('     → https://github.com/Rick7118/PixelParse', 'out-cyan');
         printBlank();
-        printLine('[02] THE DEBATE ARENA', 'out-white');
-        printLine('     Multi-agent system where two LLM agents debate any topic', 'out');
-        printLine('     and a judge agent scores them on logic, clarity,', 'out');
-        printLine('     and persuasiveness. Single model, three roles via', 'out');
-        printLine('     role-based system prompts.', 'out');
-        printLine('     Stack: Python, FastAPI, React, Llama 3.3, Groq', 'out');
+        printLine('[03] THE DEBATE ARENA', 'out-white');
+        printLine('     Multi-agent LLM system with two debaters and a judge,', 'out');
+        printLine('     using role-based prompts to create and evaluate debates.', 'out');
         printLine('     → https://github.com/Rick7118/The-Debate-Arena', 'out-cyan');
         printBlank();
       },
