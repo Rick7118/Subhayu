@@ -693,23 +693,27 @@
   .acc-bottom {
     margin-block-start: 1.125rem;
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
     justify-content: space-between;
-    gap: 0.625rem 1.25rem;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: nowrap;
   }
 
   .project-stack {
+    flex: 1 1 auto;
+    min-width: 0;
     font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
     font-size: 0.75rem;
+    line-height: 1.6;
     color: var(--muted);
   }
 
   .project-links {
+    flex-shrink: 0;
+    white-space: nowrap;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1.125rem;
+    gap: 1rem;
   }
 
   .project-links a {
@@ -743,6 +747,13 @@
 
     .acc-tag {
       display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .acc-bottom {
+      flex-direction: column;
+      gap: 0.625rem;
     }
   }
 

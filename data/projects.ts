@@ -40,9 +40,9 @@ export const PROJECTS: Project[] = [
       "CMake",
     ],
     links: [
-      { label: "GitHub", url: "https://github.com/Rick7118/BadBT" },
+      { label: "github.", url: "https://github.com/Rick7118/BadBT" },
       {
-        label: "Installer (.exe)",
+        label: "install.",
         url: "https://github.com/Rick7118/BadBT/blob/main/dist/BadBT-1.0.2-Setup.exe",
       },
     ],
@@ -65,7 +65,7 @@ export const PROJECTS: Project[] = [
       "Multimodal AI app extracting structured UI components and bounding-box coordinates from screenshots via a FastAPI backend with defensive parsing and Pydantic validation. Focused on compromising between speed and performance without access to frontier VLMs, cutting end-to-end latency from ~4 minutes to under 60 seconds.",
     stack: ["Python", "FastAPI", "Pydantic", "Vision-Language Models"],
     links: [
-      { label: "GitHub", url: "https://github.com/Rick7118/PixelParse" },
+      { label: "github.", url: "https://github.com/Rick7118/PixelParse" },
     ],
   },
   {
@@ -86,8 +86,8 @@ export const PROJECTS: Project[] = [
       "End-to-end machine learning pipeline processing Formula 1 telemetry, tyre, sector, and lap-time data from FastF1 into model-ready features, training an XGBoost regression model for lap-time prediction with feature importance analysis.",
     stack: ["Python", "Pandas", "scikit-learn", "XGBoost", "FastF1"],
     links: [
-      { label: "GitHub", url: "https://github.com/Rick7118/Formula1-ml" },
-      { label: "Live", url: "https://formula1-ml.vercel.app/" },
+      { label: "github.", url: "https://github.com/Rick7118/Formula1-ml" },
+      { label: "live.", url: "https://formula1-ml.vercel.app/" },
     ],
   },
 ];

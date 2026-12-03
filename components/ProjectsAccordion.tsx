@@ -137,7 +137,7 @@ export function ProjectsAccordion({ projects }: ProjectsAccordionProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {link.label} <span aria-hidden="true">↗</span>
+                          {link.label}
                           <span className="visually-hidden">
                             {" "}
                             (opens in a new tab)
