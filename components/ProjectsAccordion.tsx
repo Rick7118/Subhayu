@@ -130,30 +130,20 @@ export function ProjectsAccordion({ projects }: ProjectsAccordionProps) {
                   <div className="acc-bottom">
                     <p className="project-stack">{project.stack.join(" · ")}</p>
                     <div className="project-links">
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        GitHub <span aria-hidden="true">↗</span>
-                        <span className="visually-hidden">
-                          {" "}
-                          (opens in a new tab)
-                        </span>
-                      </a>
-                      {project.liveUrl && (
+                      {project.links.map((link) => (
                         <a
-                          href={project.liveUrl}
+                          key={link.url}
+                          href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Live <span aria-hidden="true">↗</span>
+                          {link.label} <span aria-hidden="true">↗</span>
                           <span className="visually-hidden">
                             {" "}
                             (opens in a new tab)
                           </span>
                         </a>
-                      )}
+                      ))}
                     </div>
                   </div>
                 </div>
