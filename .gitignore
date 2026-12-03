@@ -13,3 +13,5 @@ desktop.ini
 .vscode/
 *.log
 npm-debug.log*
+
+.vercel

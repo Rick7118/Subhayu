@@ -1,6 +1,8 @@
 import { GitHubHeatmap } from "@/components/GitHubHeatmap";
 import { SocialHoverLink } from "@/components/SocialHoverLink";
 
+export const revalidate = 3600;
+
 export default function HomePage() {
   return (
     <>
