@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .peak-light { fill: #1e293b; }
+    .peak-shadow { fill: #475569; }
+    .star { fill: #2c5282; }
+    @media (prefers-color-scheme: dark) {
+      .peak-light { fill: #f7f9fc; }
+      .peak-shadow { fill: #94a3b8; }
+      .star { fill: #7cc4fa; }
+    }
+  </style>
+  <path class="star" d="M16 1.5L17.6 5.4L21.5 7L17.6 8.6L16 12.5L14.4 8.6L10.5 7L14.4 5.4Z" />
+  <path class="peak-light" d="M2 29L10.5 18.5L12.5 20.5L16 13.5L20.5 20.5L22.5 18.5L30 29H2Z" />
+  <path class="peak-shadow" d="M16 13.5L20.5 20.5L22.5 18.5L30 29H17.5L19.5 23.5L16 13.5Z" />
+</svg>

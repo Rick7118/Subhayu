@@ -1,0 +1,15 @@
+# Dependencies & Next.js build outputs
+/node_modules
+/.next/
+/out/
+/build
+next-env.d.ts
+.env*
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+npm-debug.log*

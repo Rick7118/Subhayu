@@ -1,0 +1,380 @@
+/* Automatic Seasonal Ambient Effects
+   Pure CSS animations + static decorative elements; zero JS loops or canvas. */
+
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-header {
+  z-index: 20;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-glow,
+.ambient-particle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ambient-glow {
+  inset: 0;
+  opacity: 0;
+}
+
+/* ── WINTER: 22 sparse, gentle snowflakes ───────────────────────────────────── */
+html[data-theme='winter'] .ambient-glow {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse 75% 38% at 50% 0%,
+    rgba(147, 197, 253, 0.22),
+    transparent 72%
+  );
+}
+
+html[data-theme='winter'] .ambient-particle {
+  inset-block-start: -1.75rem;
+  inline-size: var(--size, 6px);
+  block-size: var(--size, 6px);
+  border-radius: 50%;
+  background-color: rgba(120, 178, 240, 0.72);
+  box-shadow: 0 0 8px rgba(147, 197, 253, 0.55);
+  opacity: 0;
+  animation: ambient-fall-snow var(--dur, 16s) linear var(--delay, 0s) infinite;
+}
+
+html[data-theme='winter'] .ambient-particle:nth-of-type(even) {
+  background-color: rgba(164, 186, 212, 0.68);
+  box-shadow: 0 0 6px rgba(203, 213, 225, 0.5);
+}
+
+html[data-theme='winter'][data-mode='dark'] .ambient-glow {
+  background: radial-gradient(
+    ellipse 75% 38% at 50% 0%,
+    rgba(124, 196, 250, 0.14),
+    transparent 72%
+  );
+}
+
+html[data-theme='winter'][data-mode='dark'] .ambient-particle {
+  background-color: rgba(214, 234, 255, 0.72);
+  box-shadow: 0 0 9px rgba(147, 197, 253, 0.45);
+}
+
+html[data-theme='winter'][data-mode='dark'] .ambient-particle:nth-of-type(even) {
+  background-color: rgba(180, 212, 248, 0.62);
+  box-shadow: 0 0 7px rgba(186, 230, 253, 0.35);
+}
+
+/* ── SUMMER: restrained, warm sunlight glow + secondary glow ───────────────── */
+html[data-theme='summer'] .ambient-glow {
+  opacity: 0.92;
+  background:
+    radial-gradient(
+      circle at 86% 6%,
+      rgba(250, 204, 21, 0.34),
+      rgba(245, 158, 11, 0.16) 34%,
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 68% 36% at 68% 0%,
+      rgba(253, 224, 71, 0.22),
+      rgba(245, 158, 11, 0.08) 46%,
+      transparent 76%
+    );
+  transform-origin: 85% 8%;
+  animation: ambient-sun-breathe 10s ease-in-out infinite alternate;
+}
+
+html[data-theme='summer'] .ambient-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 92% 18%,
+    rgba(245, 158, 11, 0.14),
+    transparent 52%
+  );
+  animation: ambient-sun-secondary 14s ease-in-out infinite alternate-reverse;
+}
+
+html[data-theme='summer'] .ambient-particle {
+  display: none;
+}
+
+html[data-theme='summer'][data-mode='dark'] .ambient-glow {
+  opacity: 0.88;
+  background:
+    radial-gradient(
+      circle at 86% 6%,
+      rgba(234, 179, 73, 0.17),
+      rgba(217, 119, 6, 0.08) 34%,
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 68% 36% at 68% 0%,
+      rgba(245, 196, 81, 0.11),
+      rgba(217, 119, 6, 0.04) 46%,
+      transparent 76%
+    );
+}
+
+html[data-theme='summer'][data-mode='dark'] .ambient-glow::after {
+  background: radial-gradient(
+    circle at 92% 18%,
+    rgba(234, 179, 73, 0.09),
+    transparent 52%
+  );
+}
+
+/* ── AUTUMN: 16 falling leaves with distinct shape, rotation, and warm tones ─ */
+html[data-theme='autumn'] .ambient-glow {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse 70% 34% at 80% 4%,
+    rgba(194, 65, 12, 0.12),
+    transparent 72%
+  );
+}
+
+html[data-theme='autumn'] .ambient-particle {
+  inset-block-start: -1.75rem;
+  inline-size: calc(var(--size, 6px) * 1.8);
+  block-size: calc(var(--size, 6px) * 1.15);
+  border-radius: 4% 85% 6% 85%;
+  background-color: rgba(186, 74, 34, 0.64);
+  box-shadow: inset -1px -1px 0 rgba(120, 42, 16, 0.22);
+  opacity: 0;
+  animation: ambient-fall-leaf var(--dur, 17s) linear var(--delay, 0s) infinite;
+}
+
+html[data-theme='autumn'] .ambient-particle:nth-of-type(3n + 1) {
+  background-color: rgba(198, 112, 42, 0.6);
+}
+
+html[data-theme='autumn'] .ambient-particle:nth-of-type(3n + 2) {
+  background-color: rgba(156, 66, 33, 0.62);
+}
+
+html[data-theme='autumn'] .ambient-particle:nth-of-type(n + 17) {
+  display: none;
+}
+
+html[data-theme='autumn'][data-mode='dark'] .ambient-glow {
+  background: radial-gradient(
+    ellipse 70% 34% at 80% 4%,
+    rgba(234, 140, 102, 0.1),
+    transparent 72%
+  );
+}
+
+html[data-theme='autumn'][data-mode='dark'] .ambient-particle {
+  background-color: rgba(224, 112, 68, 0.64);
+  box-shadow: inset -1px -1px 0 rgba(70, 26, 12, 0.35);
+}
+
+html[data-theme='autumn'][data-mode='dark'] .ambient-particle:nth-of-type(3n + 1) {
+  background-color: rgba(235, 148, 72, 0.6);
+}
+
+html[data-theme='autumn'][data-mode='dark'] .ambient-particle:nth-of-type(3n + 2) {
+  background-color: rgba(198, 92, 54, 0.62);
+}
+
+/* ── SPRING: 16 gently drifting translucent petals ─────────────────────────── */
+html[data-theme='spring'] .ambient-glow {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse 70% 34% at 20% 4%,
+    rgba(134, 189, 150, 0.16),
+    transparent 72%
+  );
+}
+
+html[data-theme='spring'] .ambient-particle {
+  inset-block-start: -1.75rem;
+  inline-size: calc(var(--size, 6px) * 1.6);
+  block-size: calc(var(--size, 6px) * 1.15);
+  border-radius: 75% 18% 75% 18%;
+  background-color: rgba(214, 134, 158, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  animation: ambient-fall-petal var(--dur, 17s) linear var(--delay, 0s) infinite;
+}
+
+html[data-theme='spring'] .ambient-particle:nth-of-type(3n) {
+  background-color: rgba(114, 176, 134, 0.58);
+}
+
+html[data-theme='spring'] .ambient-particle:nth-of-type(3n + 2) {
+  background-color: rgba(202, 152, 172, 0.56);
+}
+
+html[data-theme='spring'] .ambient-particle:nth-of-type(n + 17) {
+  display: none;
+}
+
+html[data-theme='spring'][data-mode='dark'] .ambient-glow {
+  background: radial-gradient(
+    ellipse 70% 34% at 20% 4%,
+    rgba(110, 201, 146, 0.11),
+    transparent 72%
+  );
+}
+
+html[data-theme='spring'][data-mode='dark'] .ambient-particle {
+  background-color: rgba(238, 168, 190, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 245, 0.25);
+}
+
+html[data-theme='spring'][data-mode='dark'] .ambient-particle:nth-of-type(3n) {
+  background-color: rgba(130, 204, 156, 0.54);
+}
+
+html[data-theme='spring'][data-mode='dark'] .ambient-particle:nth-of-type(3n + 2) {
+  background-color: rgba(224, 176, 196, 0.56);
+}
+
+/* ── Particle Positions, Sizes, Opacities & Timings (22 elements) ──────────── */
+.ambient-particle--1  { inset-inline-start: 4%;  --size: 5px; --opacity: 0.72; --dur: 13s; --delay: -2s;  --drift: 22px; }
+.ambient-particle--2  { inset-inline-start: 9%;  --size: 7px; --opacity: 0.62; --dur: 17s; --delay: -9s;  --drift: -18px; }
+.ambient-particle--3  { inset-inline-start: 14%; --size: 4px; --opacity: 0.68; --dur: 12s; --delay: -5s;  --drift: 16px; }
+.ambient-particle--4  { inset-inline-start: 19%; --size: 8px; --opacity: 0.56; --dur: 19s; --delay: -14s; --drift: -24px; }
+.ambient-particle--5  { inset-inline-start: 24%; --size: 5px; --opacity: 0.74; --dur: 14s; --delay: -7s;  --drift: 20px; }
+.ambient-particle--6  { inset-inline-start: 29%; --size: 6px; --opacity: 0.64; --dur: 16s; --delay: -11s; --drift: -16px; }
+.ambient-particle--7  { inset-inline-start: 34%; --size: 4px; --opacity: 0.7;  --dur: 11s; --delay: -3s;  --drift: 14px; }
+.ambient-particle--8  { inset-inline-start: 39%; --size: 7px; --opacity: 0.58; --dur: 20s; --delay: -16s; --drift: -22px; }
+.ambient-particle--9  { inset-inline-start: 44%; --size: 5px; --opacity: 0.76; --dur: 15s; --delay: -8s;  --drift: 18px; }
+.ambient-particle--10 { inset-inline-start: 49%; --size: 8px; --opacity: 0.6;  --dur: 18s; --delay: -1s;  --drift: -20px; }
+.ambient-particle--11 { inset-inline-start: 54%; --size: 5px; --opacity: 0.72; --dur: 13s; --delay: -10s; --drift: 24px; }
+.ambient-particle--12 { inset-inline-start: 59%; --size: 6px; --opacity: 0.62; --dur: 21s; --delay: -17s; --drift: -15px; }
+.ambient-particle--13 { inset-inline-start: 64%; --size: 4px; --opacity: 0.78; --dur: 12s; --delay: -6s;  --drift: 18px; }
+.ambient-particle--14 { inset-inline-start: 69%; --size: 7px; --opacity: 0.6;  --dur: 17s; --delay: -13s; --drift: -26px; }
+.ambient-particle--15 { inset-inline-start: 74%; --size: 5px; --opacity: 0.74; --dur: 14s; --delay: -4s;  --drift: 16px; }
+.ambient-particle--16 { inset-inline-start: 79%; --size: 8px; --opacity: 0.56; --dur: 19s; --delay: -15s; --drift: -18px; }
+.ambient-particle--17 { inset-inline-start: 83%; --size: 5px; --opacity: 0.7;  --dur: 13s; --delay: -9s;  --drift: 20px; }
+.ambient-particle--18 { inset-inline-start: 87%; --size: 6px; --opacity: 0.64; --dur: 16s; --delay: -12s; --drift: -14px; }
+.ambient-particle--19 { inset-inline-start: 91%; --size: 4px; --opacity: 0.76; --dur: 11s; --delay: -2s;  --drift: 12px; }
+.ambient-particle--20 { inset-inline-start: 94%; --size: 7px; --opacity: 0.6;  --dur: 20s; --delay: -18s; --drift: -16px; }
+.ambient-particle--21 { inset-inline-start: 12%; --size: 6px; --opacity: 0.66; --dur: 15s; --delay: -11s; --drift: 22px; }
+.ambient-particle--22 { inset-inline-start: 67%; --size: 5px; --opacity: 0.72; --dur: 18s; --delay: -7s;  --drift: -20px; }
+
+/* ── Keyframes ─────────────────────────────────────────────────────────────── */
+@keyframes ambient-fall-snow {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--opacity, 0.68);
+  }
+  50% {
+    transform: translate3d(var(--drift, 18px), 52dvh, 0);
+  }
+  90% {
+    opacity: var(--opacity, 0.68);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 18px) * -0.45), 104dvh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ambient-fall-leaf {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--opacity, 0.7);
+  }
+  35% {
+    transform: translate3d(var(--drift, 20px), 36dvh, 0) rotate(105deg);
+  }
+  70% {
+    transform: translate3d(calc(var(--drift, 20px) * -0.5), 72dvh, 0) rotate(220deg);
+  }
+  90% {
+    opacity: var(--opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 20px) * 0.35), 105dvh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ambient-fall-petal {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--opacity, 0.68);
+  }
+  40% {
+    transform: translate3d(var(--drift, 18px), 42dvh, 0) rotate(95deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--drift, 18px) * -0.45), 78dvh, 0) rotate(165deg);
+  }
+  90% {
+    opacity: var(--opacity, 0.68);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 18px) * 0.25), 105dvh, 0) rotate(225deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ambient-sun-breathe {
+  0% {
+    opacity: 0.76;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes ambient-sun-secondary {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ── Reduced-Motion & Coarse-Pointer Suppression ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .ambient-layer {
+    display: none;
+  }
+
+  html[data-theme] .ambient-glow,
+  html[data-theme] .ambient-glow::after,
+  html[data-theme] .ambient-particle {
+    animation: none;
+  }
+}
+
+@media (pointer: coarse) {
+  html[data-theme] .ambient-particle {
+    display: none;
+    animation: none;
+  }
+
+  html[data-theme] .ambient-glow,
+  html[data-theme] .ambient-glow::after {
+    animation: none;
+  }
+}

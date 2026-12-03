@@ -1,0 +1,108 @@
+/* Seasonal Theme Tokens (DESIGN.md Section 6) */
+
+:root,
+[data-theme='winter'] {
+  color-scheme: light;
+  --bg: #f7f9fc;
+  --surface: #eef3f9;
+  --text: #111827;
+  --text-soft: #334155;
+  --muted: #526071;
+  --accent: #2c5282;
+  --border: #d8e1ec;
+  --ambient-1: rgba(147, 197, 253, 0.55);
+  --ambient-2: rgba(203, 213, 225, 0.5);
+}
+
+[data-theme='summer'] {
+  color-scheme: light;
+  --bg: #fcf9f0;
+  --surface: #f6efdc;
+  --text: #1c1917;
+  --text-soft: #44403c;
+  --muted: #665f55;
+  --accent: #8a5a00;
+  --border: #e6dcc3;
+  --ambient-1: rgba(250, 204, 21, 0.28);
+  --ambient-2: rgba(245, 158, 11, 0.16);
+}
+
+[data-theme='autumn'] {
+  color-scheme: light;
+  --bg: #fbf8f4;
+  --surface: #f4ece3;
+  --text: #1f1612;
+  --text-soft: #4a3b33;
+  --muted: #6b584e;
+  --accent: #9c4221;
+  --border: #e4d5c7;
+  --ambient-1: rgba(194, 65, 12, 0.38);
+  --ambient-2: rgba(180, 105, 58, 0.35);
+}
+
+[data-theme='spring'] {
+  color-scheme: light;
+  --bg: #f7faf7;
+  --surface: #edf4ee;
+  --text: #142018;
+  --text-soft: #36493c;
+  --muted: #546659;
+  --accent: #2f6b4b;
+  --border: #d6e4d9;
+  --ambient-1: rgba(134, 189, 150, 0.45);
+  --ambient-2: rgba(219, 148, 168, 0.42);
+}
+
+/* Night Palettes (WCAG AA 4.5:1+ verified contrast against --bg) */
+
+[data-theme='winter'][data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #0c121c;
+  --surface: #141e2e;
+  --text: #edf2f7;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #7cc4fa;
+  --border: #233248;
+  --ambient-1: rgba(147, 197, 253, 0.35);
+  --ambient-2: rgba(186, 230, 253, 0.25);
+}
+
+[data-theme='summer'][data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #15120e;
+  --surface: #211c16;
+  --text: #f5efe6;
+  --text-soft: #d6cbbd;
+  --muted: #a69888;
+  --accent: #eab349;
+  --border: #332b22;
+  --ambient-1: rgba(250, 204, 21, 0.16);
+  --ambient-2: rgba(245, 158, 11, 0.1);
+}
+
+[data-theme='autumn'][data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #160f0d;
+  --surface: #241815;
+  --text: #f5ebe6;
+  --text-soft: #d9c6bd;
+  --muted: #ad9589;
+  --accent: #ea8c66;
+  --border: #382621;
+  --ambient-1: rgba(234, 140, 102, 0.28);
+  --ambient-2: rgba(217, 119, 87, 0.24);
+}
+
+[data-theme='spring'][data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #0c1610;
+  --surface: #14241a;
+  --text: #ebf4ed;
+  --text-soft: #c5d9ca;
+  --muted: #8ea995;
+  --accent: #6ec992;
+  --border: #22382b;
+  --ambient-1: rgba(110, 201, 146, 0.3);
+  --ambient-2: rgba(236, 168, 188, 0.28);
+}
